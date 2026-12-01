@@ -17,18 +17,13 @@ criarTopo('Cadastro');
             <h2>Criar uma conta</h2>
             <p>Informe seus dados para começar.</p>
         </div>
-        <form class="site-form" action="#" method="post">
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?" autocomplete="name" required>
-
+        <form class="site-form" action="cadastroBack.php" method="post">
+    
             <label for="cadastro-email">E-mail</label>
             <input id="cadastro-email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
 
             <label for="cadastro-senha">Senha</label>
             <input id="cadastro-senha" name="senha" type="password" placeholder="Mínimo de 8 caracteres" autocomplete="new-password" minlength="8" required>
-
-            <label for="confirmar-senha">Confirmar senha</label>
-            <input id="confirmar-senha" name="confirmar_senha" type="password" placeholder="Digite sua senha novamente" autocomplete="new-password" minlength="8" required>
 
             <label class="checkbox-row"><input type="checkbox" name="termos" required> <span>Concordo com os termos de uso e a política de privacidade.</span></label>
             <button class="button button-primary button-full" type="submit">Criar minha conta <ion-icon name="arrow-forward-outline"></ion-icon></button>

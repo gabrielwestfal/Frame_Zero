@@ -1110,3 +1110,52 @@ a {
     flex-direction: column-reverse;
   }
 }
+.toast {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 340px;
+    max-width: 90vw;
+    padding: 18px 28px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    animation: toast-entrar 0.4s ease;
+    transition: opacity 0.5s, top 0.5s;
+}
+
+/* ícone dentro de um círculo */
+.toast ion-icon {
+    font-size: 26px;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* SUCESSO = azul */
+.toast-sucesso {
+    background: linear-gradient(135deg, #1d6fe0, #0a4bb5);
+    border-left: 6px solid #6fb1ff;
+}
+
+/* ERRO = vermelho */
+.toast-erro {
+    background: linear-gradient(135deg, #e03a3a, #a81717);
+    border-left: 6px solid #ff8a8a;
+}
+
+.toast-sumir { opacity: 0; top: 60px; }
+
+@keyframes toast-entrar {
+    from { opacity: 0; top: 50px; }
+    to   { opacity: 1; top: 90px; }
+}

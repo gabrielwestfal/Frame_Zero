@@ -17,7 +17,7 @@ criarTopo('Acessar');
             <h2>Acessar sua conta</h2>
             <p>Preencha seus dados para entrar.</p>
         </div>
-        <form class="site-form" action="#" method="post">
+        <form class="site-form" action="loginBack.php" method="post">
             <label for="email">E-mail</label>
             <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
 

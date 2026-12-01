@@ -1,6 +1,6 @@
 <?php
 session_start();
-// require("conn.php");
+require("conn.php");
 
 function criarTopo($titulo) {
     $topo = '<!DOCTYPE html>
@@ -27,6 +27,7 @@ function criarTopo($titulo) {
     </header>';
 
     echo $topo;
+    exibirMensagem();
 }
 
 function criarMenu($logado) {
@@ -37,14 +38,14 @@ function criarMenu($logado) {
                     '.criarLinkMenu("posts.php", 'newspaper-outline', "Notícias").'
                     '.criarLinkMenu("inserir-postagem.php", 'add-outline', "Nova Notícia").'
                     '.criarLinkMenu("perfil.php", 'person-outline', "Perfil").'
-                    '.criarLinkMenu("sair.php", 'exit-outline', "Sair").'
+                    '.criarLinkMenu("sairUsuario.php", 'exit-outline', "Sair").'
                  </nav>';
     } else {
         $menu = '<nav class="nav-menu">
                     '.criarLinkMenu("index.php", 'home-outline', "Início").'
                     '.criarLinkMenu("posts.php", 'newspaper-outline', "Notícias").'
                     '.criarLinkMenu("login.php", 'lock-closed-outline', "Acessar").'
-                    '.criarLinkMenu("cadastro.php", 'person-add-outline', "Cadastrar").'
+                    '.criarLinkMenu("cadastroFront.php", 'person-add-outline', "Cadastrar").'
                  </nav>';
     }
     return $menu;
@@ -83,5 +84,32 @@ function linkAtivo($pagina) {
 function criarLinkMenu($pagina, $icon, $nome) {
     $html = '<a class="btn nav-link '.linkAtivo($pagina).'" href="'.$pagina.'"><ion-icon name="'.$icon.'"></ion-icon> '.$nome.'</a>';
     return $html;
+}
+function definirMensagem($tipo, $texto) {
+    // $tipo: "sucesso" ou "erro"
+    $_SESSION['mensagem'] = ['tipo' => $tipo, 'texto' => $texto];
+}
+
+function exibirMensagem() {
+    if (isset($_SESSION['mensagem'])) {
+        $tipo  = $_SESSION['mensagem']['tipo'] === 'erro' ? 'erro' : 'sucesso';
+        $texto = htmlspecialchars($_SESSION['mensagem']['texto']);
+        $icone = $tipo === 'erro' ? 'close-circle-outline' : 'checkmark-circle-outline';
+
+        echo '<div id="toast" class="toast toast-' . $tipo . '">
+                <ion-icon name="' . $icone . '"></ion-icon>
+                <span>' . $texto . '</span>
+              </div>
+              <script>
+                setTimeout(function () {
+                    var t = document.getElementById("toast");
+                    if (t) {
+                        t.classList.add("toast-sumir");
+                        setTimeout(function () { t.remove(); }, 500);
+                    }
+                }, 4000);
+              </script>';
+        unset($_SESSION['mensagem']);
+    }
 }
 ?>

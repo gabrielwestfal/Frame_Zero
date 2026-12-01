@@ -1,5 +1,6 @@
 <?php
 include 'config.php';
+
 criarTopo('Perfil');
 ?>
 
@@ -16,8 +17,7 @@ criarTopo('Perfil');
     <div class="profile-grid">
         <aside class="profile-card">
             <div class="profile-avatar" aria-hidden="true">G</div>
-            <h2>Gamer FrameZero</h2>
-            <p class="profile-email">gamer@exemplo.com</p>
+            <p class="profile-email"><?php echo $_SESSION['email']; ?></p>
             <span class="profile-since">Membro desde novembro de 2026</span>
             <div class="profile-divider"></div>
             <a class="profile-menu-item is-selected" href="#dados"><ion-icon name="person-outline"></ion-icon> Dados pessoais</a>
@@ -31,14 +31,8 @@ criarTopo('Perfil');
                 <p>Atualize as informações associadas ao seu perfil.</p>
             </div>
             <form class="site-form" action="#" method="post">
-                <div class="form-row">
-                    <div><label for="perfil-nome">Nome</label><input id="perfil-nome" name="nome" type="text" value="Gamer FrameZero" autocomplete="name"></div>
-                    <div><label for="usuario">Nome de usuário</label><input id="usuario" name="usuario" type="text" value="gamerframezero"></div>
-                </div>
                 <label for="perfil-email">E-mail</label>
-                <input id="perfil-email" name="email" type="email" value="gamer@exemplo.com" autocomplete="email">
-                <label for="bio">Sobre você</label>
-                <textarea id="bio" name="bio" rows="4" placeholder="Conte um pouco sobre seus jogos favoritos..."></textarea>
+                <input id="perfil-email" name="email" type="email" value="<?php echo $_SESSION['email']; ?>" autocomplete="email">
 
                 <div class="form-heading preferences-heading" id="preferencias">
                     <h2>Preferências</h2>
