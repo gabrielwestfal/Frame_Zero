@@ -11,6 +11,7 @@ if ($usuario != 1 && $usuario !='') {
     $_SESSION["logado"] = 1;
     $_SESSION["id"] = $usuario['id'];
     $_SESSION['email'] = $email;
+    
     definirMensagem('sucesso', 'Login realizado com sucesso');
     header("Location: perfil.php");
     

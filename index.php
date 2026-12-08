@@ -58,7 +58,7 @@ criarTopo('Gaming News');
 
         <div class="news-grid">
             <article class="news-card">
-                <div class="card-thumb thumb-1"></div>
+                <img class="card-thumb thumb-1" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg" alt="Capa de Hades">
                 <div class="card-body">
                     <div class="card-top">
                         <span class="badge badge-cyan">PC &amp; CONSOLES</span>
@@ -70,7 +70,7 @@ criarTopo('Gaming News');
             </article>
 
             <article class="news-card">
-                <div class="card-thumb thumb-2"></div>
+                <img class="card-thumb thumb-2" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" alt="Capa de Cyberpunk 2077">
                 <div class="card-body">
                     <div class="card-top">
                         <span class="badge badge-cyan">INDÚSTRIA</span>
@@ -82,7 +82,7 @@ criarTopo('Gaming News');
             </article>
 
             <article class="news-card">
-                <div class="card-thumb thumb-3"></div>
+                <img class="card-thumb thumb-3" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Capa de Elden Ring">
                 <div class="card-body">
                     <div class="card-top">
                         <span class="badge badge-cyan">GUIAS</span>

@@ -1,6 +1,10 @@
 <?php
 include 'config.php';
-
+if($_SESSION['logado'] == 0){
+    definirMensagem('erro', 'Você precisa estar logado para acessar o perfil');
+    header("Location: login.php");
+    exit();
+}
 criarTopo('Perfil');
 ?>
 
@@ -30,7 +34,7 @@ criarTopo('Perfil');
                 <h2>Dados pessoais</h2>
                 <p>Atualize as informações associadas ao seu perfil.</p>
             </div>
-            <form class="site-form" action="#" method="post">
+            <form class="site-form" action="atualizarPerfil.php" method="post">
                 <label for="perfil-email">E-mail</label>
                 <input id="perfil-email" name="email" type="email" value="<?php echo $_SESSION['email']; ?>" autocomplete="email">
 
@@ -43,10 +47,14 @@ criarTopo('Perfil');
                     <label class="checkbox-row"><input type="checkbox" name="preferencias[]" value="hardware"> <span>Hardware</span></label>
                     <label class="checkbox-row"><input type="checkbox" name="preferencias[]" value="esports"> <span>E-sports</span></label>
                 </div>
+                
                 <div class="editor-actions">
                     <button class="button button-primary" type="submit">Salvar alterações <ion-icon name="checkmark-outline"></ion-icon></button>
                 </div>
                 <p class="demo-note">Interface demonstrativa: as alterações não são salvas.</p>
+            </form>
+            <form class="site-form" action="deletarUsuario.php" method="post" onsubmit="return confirm('Excluir sua conta e suas notícias?')">
+                <button class="button button-secondary" type="submit">Excluir minha conta <ion-icon name="trash-outline"></ion-icon></button>
             </form>
         </section>
     </div>
